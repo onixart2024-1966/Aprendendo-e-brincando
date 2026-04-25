@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Alfabeto Divertido - Aprenda Brincando</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', 'Arial', 'Comic Neue', sans-serif;
+            background: linear-gradient(135deg, #2b6cb0, #9f7aea);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .app-container {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(3px);
+            border-radius: 48px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.3);
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(95deg, #ff6b35, #ffb347);
+            color: white;
+            padding: 20px 15px;
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            border-radius: 40px 40px 30px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 0 #c23b0e;
+            letter-spacing: 1px;
+        }
+
+        .sound-status {
+            background: #ff6347;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .screen {
+            display: none;
+            padding: 10px 5px 20px 5px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.97);}
+            to { opacity: 1; transform: scale(1);}
+        }
+
+        .btn {
+            padding: 14px 24px;
+            margin: 8px;
+            border: none;
+            border-radius: 60px;
+            background: linear-gradient(145deg, #4caf7f, #3e8e63);
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #1f5e3f;
+            transition: 0.07s linear;
+            font-family: inherit;
+            -webkit-touch-callout: none;
+            touch-action: manipulation;
+        }
+        .btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #1f5e3f;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(145deg, #ff9340, #e07c2c);
+            box-shadow: 0 5px 0 #aa521a;
+        }
+
+        .btn-back {
+            background: linear-gradient(145deg, #607d8b, #455a64);
+            box-shadow: 0 5px 0 #2c3a41;
+        }
+
+        .btn-next {
+            background: linear-gradient(145deg, #9b59b6, #8e44ad);
+            box-shadow: 0 5px 0 #6c3483;
+        }
+        
+        /* BOTÃO DE APOIO - MERCADO PAGO */
+        .btn-support {
+            background: linear-gradient(145deg, #009ee3, #0073b7);
+            box-shadow: 0 5px 0 #004d7a;
+            position: relative;
+            overflow: hidden;
+            animation: pulse-support 2s infinite;
+        }
+        
+        .btn-support:before {
+            content: "⭐";
+            margin-right: 8px;
+            font-size: 20px;
+        }
+        
+        @keyframes pulse-support {
+            0% { transform: scale(1); box-shadow: 0 5px 0 #004d7a; }
+            50% { transform: scale(1.02); box-shadow: 0 5px 0 #004d7a, 0 0 15px rgba(0,158,227,0.5); }
+            100% { transform: scale(1); box-shadow: 0 5px 0 #004d7a; }
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+
+        .letter {
+            background: #fff7ed;
+            border-radius: 28px;
+            padding: 18px 8px;
+            font-size: 34px;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #c0a080;
+            transition: 0.05s linear;
+            color: #bc5a2c;
+            font-family: monospace;
+            -webkit-touch-callout: none;
+            touch-action: manipulation;
+        }
+        .letter:active {
+            transform: translateY(4px);
+            box-shadow: 0 3px 0 #c0a080;
+        }
+
+        .card {
+            background: rgba(255, 248, 235, 0.95);
+            border-radius: 56px;
+            padding: 30px 20px;
+            margin-top: 20px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .big {
+            font-size: 94px;
+            font-weight: 800;
+            background: #fff0d8;
+            display: inline-block;
+            padding: 10px 40px;
+            border-radius: 80px;
+            font-family: 'Courier New', monospace;
+            color: #d35c1f;
+            letter-spacing: 8px;
+        }
+
+        .words-container {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff0d8;
+            border-radius: 40px;
+        }
+
+        .words-title {
+            font-size: 18px;
+            color: #d35c1f;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .word-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .word-item {
+            background: #fffaec;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e66;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            touch-action: manipulation;
+        }
+        
+        .word-item:active {
+            transform: scale(0.95);
+        }
+
+        .emoji-main {
+            font-size: 86px;
+            margin: 20px 0;
+            background: #fff3e0;
+            padding: 16px;
+            border-radius: 120px;
+            display: inline-block;
+        }
+
+        .game-question {
+            background: #ffffffcc;
+            backdrop-filter: blur(12px);
+            border-radius: 64px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        .quiz-word {
+            font-size: 42px;
+            font-weight: bold;
+            background: #2b2b2b;
+            display: inline-block;
+            padding: 12px 40px;
+            border-radius: 60px;
+            color: #ffdd99;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            touch-action: manipulation;
+        }
+        .quiz-word:active {
+            transform: scale(0.98);
+        }
+        .options-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .option-btn {
+            background: #1e2f5a;
+            min-width: 85px;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 12px 20px;
+            box-shadow: 0 6px 0 #0a152b;
+            touch-action: manipulation;
+            transition: all 0.2s ease;
+        }
+        .feedback-sound-info {
+            font-size: 16px;
+            margin-top: 15px;
+            background: #00000066;
+            display: inline-block;
+            color: #ffefcf;
+            padding: 6px 12px;
+            border-radius: 33px;
+        }
+        
+        .congrats-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .congrats-content {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            max-width: 400px;
+            border-radius: 60px;
+            padding: 40px 30px;
+            text-align: center;
+            animation: bounce 0.6s ease;
+        }
+        
+        @keyframes bounce {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .congrats-content h2 {
+            color: white;
+            font-size: 36px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .congrats-content p {
+            color: white;
+            font-size: 20px;
+            margin: 20px 0;
+        }
+        
+        .congrats-content .emoji-big {
+            font-size: 80px;
+        }
+        
+        .btn-congrats {
+            background: white;
+            color: #ff8c00;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        .chrome-suggestion {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .chrome-suggestion-content {
+            background: linear-gradient(135deg, #fff, #f0f0f0);
+            max-width: 400px;
+            border-radius: 48px;
+            padding: 30px 25px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .chrome-suggestion-content h3 {
+            color: #ff6b35;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        
+        .chrome-logo {
+            font-size: 60px;
+            margin: 15px 0;
+        }
+        
+        .btn-chrome {
+            background: linear-gradient(145deg, #34a853, #1e8e3e);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .btn-continue {
+            background: #607d8b;
+            margin-top: 10px;
+        }
+        
+        .progress-indicator {
+            font-size: 14px;
+            color: #fff0d8;
+            background: rgba(0,0,0,0.3);
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-top: 10px;
+        }
+        
+        #canvas-confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+        }
+        
+        /* Seção de apoio */
+        .support-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 40px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .support-title {
+            color: #ffd700;
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        @media (max-width: 550px) {
+            .big { font-size: 52px; letter-spacing: 4px; padding: 8px 20px; }
+            .word-item { font-size: 14px; padding: 6px 12px; }
+            .emoji-main { font-size: 55px; }
+            .quiz-word { font-size: 28px; padding: 10px 20px; }
+            .option-btn { font-size: 22px; min-width: 65px; padding: 10px 15px; }
+            .letter { font-size: 28px; padding: 12px; }
+            .btn { font-size: 18px; padding: 10px 18px; }
+            .words-title { font-size: 16px; }
+            .btn-support { font-size: 16px; padding: 12px 20px; }
+            .btn-support:before { font-size: 18px; }
+        }
+        
+        @media (max-width: 400px) {
+            .grid { gap: 8px; }
+            .letter { font-size: 24px; padding: 10px; }
+            .option-btn { font-size: 20px; min-width: 55px; }
+            .quiz-word { font-size: 24px; }
+            .big { font-size: 44px; }
+        }
+        
+        footer {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 20px;
+            color: #f0e6a0;
+        }
+        
+        .auto-speak-badge {
+            font-size: 12px;
+            background: #ffb347aa;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-top: 10px;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0px); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+            100% { transform: translateX(0px); }
+        }
+
+        @keyframes celebrate {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); background-color: #ffd700; }
+            100% { transform: scale(1); }
+        }
+
+        .correct-animation {
+            animation: celebrate 0.4s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <header>📖 Meu Primeiro Alfabeto ✨</header>
+    
+    <div style="text-align: center; margin-bottom: 10px;">
+        <div id="soundStatus" class="sound-status" style="background: #ff6347;">🔇 Clique em qualquer botão para ativar o som</div>
+    </div>
+
+    <!-- TELA INICIAL -->
+    <div id="home" class="screen active">
+        <div style="text-align: center; margin: 25px 0 15px;">
+            <span style="font-size: 82px;">🐣</span>
+            <p style="color: white; font-size: 22px; margin: 15px; font-weight: bold;">Vamos aprender brincando?</p>
+        </div>
+        <div>
+            <button class="btn" onclick="ativarSomEabrir('alfabeto')">📖 Aprender</button>
+            <button class="btn btn-secondary" onclick="ativarSomEabrir('jogo')">🎮 Jogar</button>
+        </div>
+        
+        <!-- SEÇÃO DE APOIO - MERCADO PAGO -->
+        <div class="support-section">
+            <div class="support-title">
+                <span>❤️</span> APOIE NOSSO PROJETO <span>❤️</span>
+            </div>
+            <button class="btn btn-support" onclick="abrirApoio()">
+                Contribuir via Mercado Pago
+            </button>
+            <div class="auto-speak-badge" style="background: #009ee3aa; margin-top: 8px;">
+                💰 Sua contribuição ajuda a manter este aplicativo gratuito e em constante melhoria!
+            </div>
+        </div>
+        
+        <footer>✨ Toque nas letras e ouça! ✨</footer>
+    </div>
+
+    <!-- TELA DO ALFABETO (grade) -->
+    <div id="alfabeto" class="screen">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <h2 style="color: white; margin: 0; font-size: 22px;">🔤 Escolha uma letra</h2>
+            <button class="btn btn-back" style="padding: 8px 20px;" onclick="voltar()">⬅ Voltar</button>
+        </div>
+        <div id="grid" class="grid"></div>
+        <div class="auto-speak-badge">🔊 Toque em qualquer letra → ela fala o nome e as palavras</div>
+        
+        <!-- Botão de apoio também na tela do alfabeto -->
+        <div class="support-section" style="margin-top: 15px;">
+            <button class="btn btn-support" style="padding: 8px 16px; font-size: 14px;" onclick="abrirApoio()">
+                ❤️ Apoiar Projeto
+            </button>
+        </div>
+    </div>
+
+    <!-- TELA DETALHE LETRA -->
+    <div id="detalhe" class="screen">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <button class="btn btn-back" onclick="voltar()">⬅ Voltar</button>
+            <div class="progress-indicator" id="progresso">Letra 1 de 26</div>
+            <button class="btn btn-next" onclick="proximaLetra()">Próxima →</button>
+        </div>
+        <div class="card">
+            <div class="big" id="letra">A</div>
+            <div class="emoji-main" id="emoji">🥑</div>
+            <div class="words-container">
+                <div class="words-title">📚 Palavras que começam com <span id="letra-titulo">A</span>:</div>
+                <div id="palavras-lista" class="word-list"></div>
+            </div>
+            <div class="button-group">
+                <button class="btn" onclick="falarDetalhe()">🔊 Ouvir todas</button>
+            </div>
+            <div class="auto-speak-badge" style="margin-top: 15px;">🎧 Ao abrir, fala o nome da letra e as palavras</div>
+        </div>
+    </div>
+
+    <!-- TELA DO JOGO -->
+    <div id="jogo" class="screen">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <h2 style="color: white; margin: 0; font-size: 22px;">🎯 Qual é a letra?</h2>
+            <button class="btn btn-back" onclick="voltar()">⬅ Voltar</button>
+        </div>
+        <div class="game-question">
+            <div style="font-size: 22px; color: #3a2819;">🐣 Palavra:</div>
+            <div class="quiz-word" id="pergunta" onclick="falarPalavraAtual()">---</div>
+            <div class="options-area" id="opcoes"></div>
+            <div class="feedback-sound-info">🎵 Acerto:🎉 "Parabéns!" + Confetes | Erro:🔊 "Tente novamente" | 📖 Clique na palavra para ouvir</div>
+        </div>
+        
+        <!-- Botão de apoio também na tela do jogo -->
+        <div class="support-section" style="margin-top: 15px;">
+            <button class="btn btn-support" style="padding: 8px 16px; font-size: 14px;" onclick="abrirApoio()">
+                ❤️ Apoiar Projeto
+            </button>
+        </div>
+    </div>
+</div>
+
+<canvas id="canvas-confetti"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+<script>
+    // ORDEM ALFABÉTICA DAS LETRAS
+    const letrasOrdenadas = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"];
+    
+    // BASE DE DADOS COM 4 PALAVRAS POR LETRA
+    const data = {
+        A: { palavras: ["Abacate", "Árvore", "Avião", "Anel"], emoji: "🥑" },
+        B: { palavras: ["Bola", "Banana", "Bicicleta", "Borboleta"], emoji: "⚽" },
+        C: { palavras: ["Cachorro", "Casa", "Carro", "Céu"], emoji: "🐶" },
+        D: { palavras: ["Dado", "Dente", "Dinossauro", "Dedo"], emoji: "🎲" },
+        E: { palavras: ["Elefante", "Escola", "Estrela", "Espelho"], emoji: "🐘" },
+        F: { palavras: ["Foca", "Fogo", "Flor", "Família"], emoji: "🦭" },
+        G: { palavras: ["Gato", "Girafa", "Gelado", "Guitarra"], emoji: "🐱" },
+        H: { palavras: ["Helicóptero", "Hambúrguer", "Hospital", "Hotel"], emoji: "🚁" },
+        I: { palavras: ["Igreja", "Índio", "Ilha", "Inseto"], emoji: "⛪" },
+        J: { palavras: ["Jacaré", "Janela", "Jardim", "Jornal"], emoji: "🐊" },
+        K: { palavras: ["Kiwi", "Karate", "Ketchup", "Kung Fu"], emoji: "🥝" },
+        L: { palavras: ["Leão", "Lua", "Livro", "Limão"], emoji: "🦁" },
+        M: { palavras: ["Macaco", "Mãe", "Mesa", "Morango"], emoji: "🐵" },
+        N: { palavras: ["Navio", "Nuvem", "Nariz", "Noite"], emoji: "🚢" },
+        O: { palavras: ["Ovo", "Olho", "Ovelha", "Onda"], emoji: "🥚" },
+        P: { palavras: ["Pato", "Pai", "Pizza", "Peixe"], emoji: "🦆" },
+        Q: { palavras: ["Queijo", "Quarto", "Queda", "Querer"], emoji: "🧀" },
+        R: { palavras: ["Rato", "Rosa", "Rua", "Relógio"], emoji: "🐭" },
+        S: { palavras: ["Sapo", "Sol", "Sapato", "Sorvete"], emoji: "🐸" },
+        T: { palavras: ["Tartaruga", "Tatu", "Telhado", "Trem"], emoji: "🐢" },
+        U: { palavras: ["Uva", "Urso", "Universo", "Unicórnio"], emoji: "🍇" },
+        V: { palavras: ["Vaca", "Vento", "Violão", "Vovó"], emoji: "🐄" },
+        W: { palavras: ["Wafer", "Waffle", "Walkman", "Web"], emoji: "🍪" },
+        X: { palavras: ["Xícara", "Xadrez", "Xixi", "Xilofone"], emoji: "☕" },
+        Y: { palavras: ["Yak", "Yoga", "Yakisoba", "Yate"], emoji: "🐂" },
+        Z: { palavras: ["Zebra", "Zíper", "Zoo", "Zumbido"], emoji: "🦓" }
+    };
+
+    // VARIÁVEIS GLOBAIS
+    let letraAtual = '';
+    let letraIndex = 0;
+    let synthesisSupported = false;
+    let currentCorrectLetter = '';
+    let currentWord = '';
+    let jogoAtivo = true;
+    let estudoCompleto = false;
+    let somAtivado = false;
+    let vozSelecionada = null;
+    
+    // FILA DE ÁUDIO
+    let filaAudio = [];
+    let estaFalando = false;
+    
+    // LINK DO MERCADO PAGO - SUBSTITUA PELO SEU LINK REAL
+    const LINK_APOIO = "https://mpago.la/1JdXYuV"; // 🔴 COLOQUE AQUI O SEU LINK REAL DO MERCADO PAGO
+    
+    // VERIFICAR SUPORTE A VOZ
+    if ('speechSynthesis' in window) {
+        synthesisSupported = true;
+    }
+
+    // FUNÇÃO PARA ABRIR LINK DE APOIO
+    function abrirApoio() {
+        if (LINK_APOIO && LINK_APOIO !== "URL_DO_SEU_PAGAMENTO_AQUI") {
+            window.open(LINK_APOIO, '_blank');
+        } else {
+            alert("🔧 Link de pagamento será configurado em breve! Obrigado pelo interesse em apoiar nosso projeto! ❤️");
+        }
+    }
+
+    // FUNÇÃO PARA SELECIONAR A MELHOR VOZ
+    function selecionarMelhorVoz() {
+        if (!window.speechSynthesis) return null;
+        
+        const voices = window.speechSynthesis.getVoices();
+        
+        let voz = voices.find(v => v.lang === 'pt-BR' && v.name.includes('Google') && (v.name.includes('Feminina') || v.name.includes('Female')));
+        if (!voz) voz = voices.find(v => v.lang === 'pt-BR' && v.name.includes('Google'));
+        if (!voz) voz = voices.find(v => v.lang === 'pt-BR' && (v.name.includes('Feminina') || v.name.includes('Female')));
+        if (!voz) voz = voices.find(v => v.lang === 'pt-BR');
+        if (!voz) voz = voices.find(v => v.lang.startsWith('pt'));
+        
+        return voz;
+    }
+
+    // FUNÇÃO PARA PROCESSAR A FILA DE ÁUDIO
+    function processarFilaAudio() {
+        if (estaFalando || filaAudio.length === 0) return;
+        
+        estaFalando = true;
+        const proximoTexto = filaAudio.shift();
+        
+        try {
+            const utterance = new SpeechSynthesisUtterance(proximoTexto);
+            utterance.lang = 'pt-BR';
+            utterance.rate = 0.85;
+            utterance.pitch = 1.1;
+            utterance.volume = 1.0;
+            
+            if (vozSelecionada) {
+                utterance.voice = vozSelecionada;
+            }
+            
+            utterance.onend = () => {
+                estaFalando = false;
+                processarFilaAudio();
+            };
+            
+            utterance.onerror = () => {
+                estaFalando = false;
+                processarFilaAudio();
+            };
+            
+            window.speechSynthesis.speak(utterance);
+        } catch(e) {
+            console.log("Erro na fala:", e);
+            estaFalando = false;
+            processarFilaAudio();
+        }
+    }
+
+    // FUNÇÃO PRINCIPAL PARA FALAR QUALQUER TEXTO
+    function speakText(texto) {
+        if (!texto || !synthesisSupported) return;
+        if (!somAtivado) return;
+        
+        filaAudio.push(texto);
+        processarFilaAudio();
+    }
+
+    // FUNÇÃO PARA ATIVAR O SOM
+    function ativarSom() {
+        if (somAtivado) return;
+        
+        somAtivado = true;
+        
+        if (synthesisSupported && window.speechSynthesis) {
+            window.speechSynthesis.getVoices();
+            
+            setTimeout(() => {
+                vozSelecionada = selecionarMelhorVoz();
+                console.log("Voz selecionada:", vozSelecionada ? vozSelecionada.name : "nenhuma");
+            }, 200);
+        }
+        
+        const statusDiv = document.getElementById('soundStatus');
+        if (statusDiv) {
+            statusDiv.innerHTML = '🔊 SOM ATIVADO! 🔊';
+            statusDiv.style.background = '#4caf7f';
+            setTimeout(() => {
+                statusDiv.style.opacity = '0.5';
+                setTimeout(() => {
+                    if (statusDiv) statusDiv.style.display = 'none';
+                }, 2000);
+            }, 3000);
+        }
+        
+        setTimeout(() => {
+            speakText("Olá! Vamos aprender o alfabeto de forma divertida!");
+        }, 500);
+        
+        console.log("✅ Som ativado com sucesso!");
+    }
+    
+    function ativarSomEabrir(tela) {
+        ativarSom();
+        abrir(tela);
+    }
+
+    // CONFETES
+    function mostrarConfetes() {
+        if (typeof canvasConfetti === 'undefined') return;
+        
+        canvasConfetti({
+            particleCount: 150,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['#ff6b35', '#ffb347', '#4caf7f', '#9b59b6', '#3498db']
+        });
+        
+        setTimeout(() => {
+            canvasConfetti({
+                particleCount: 100,
+                spread: 50,
+                origin: { y: 0.5, x: 0.3 },
+                colors: ['#ffd700', '#ff8c00', '#ff6b35']
+            });
+        }, 150);
+        
+        setTimeout(() => {
+            canvasConfetti({
+                particleCount: 100,
+                spread: 50,
+                origin: { y: 0.5, x: 0.7 },
+                colors: ['#ffd700', '#ff8c00', '#ff6b35']
+            });
+        }, 300);
+    }
+
+    function mostrarGrandeConfete() {
+        if (typeof canvasConfetti === 'undefined') return;
+        
+        canvasConfetti({
+            particleCount: 300,
+            spread: 100,
+            origin: { y: 0.5 },
+            startVelocity: 25,
+            colors: ['#ff6b35', '#ffb347', '#4caf7f', '#9b59b6', '#3498db', '#ffd700']
+        });
+        
+        setTimeout(() => {
+            canvasConfetti({
+                particleCount: 200,
+                spread: 80,
+                origin: { y: 0.3, x: 0.2 },
+                startVelocity: 30
+            });
+        }, 200);
+        
+        setTimeout(() => {
+            canvasConfetti({
+                particleCount: 200,
+                spread: 80,
+                origin: { y: 0.3, x: 0.8 },
+                startVelocity: 30
+            });
+        }, 400);
+        
+        setTimeout(() => {
+            canvasConfetti({
+                particleCount: 150,
+                spread: 60,
+                origin: { y: 0.7 },
+                startVelocity: 20
+            });
+        }, 600);
+    }
+
+    function speakLetterAndWords(letter, palavras) {
+        const frase = `${letter}: ${palavras.join(", ")}`;
+        speakText(frase);
+    }
+
+    function speakLetter(letter) {
+        speakText(letter);
+    }
+    
+    function falarPalavraAtual() {
+        if (currentWord) {
+            speakText(currentWord);
+        }
+    }
+
+    function playSuccessSound() {
+        mostrarConfetes();
+        speakText("Parabéns!");
+    }
+
+    function playErrorSound() {
+        speakText("Tente novamente");
+    }
+
+    function mostrarParabensFinal() {
+        if (estudoCompleto) return;
+        estudoCompleto = true;
+        
+        mostrarGrandeConfete();
+        speakText("Parabéns! Você completou todo o alfabeto! Continue praticando todos os dias para aprender cada vez mais!");
+        
+        const popup = document.createElement('div');
+        popup.className = 'congrats-popup';
+        popup.innerHTML = `
+            <div class="congrats-content">
+                <div class="emoji-big">🎉🏆🎓</div>
+                <h2>🎉 PARABÉNS! 🎉</h2>
+                <p>Você completou todo o alfabeto!</p>
+                <p>📚 Continue praticando todos os dias<br>para aprender cada vez mais!</p>
+                <div class="emoji-big">⭐🌟✨</div>
+                <button class="btn-congrats" onclick="fecharParabensFinal()">Continuar Aprendendo 🚀</button>
+            </div>
+        `;
+        document.body.appendChild(popup);
+    }
+    
+    function fecharParabensFinal() {
+        const popup = document.querySelector('.congrats-popup');
+        if (popup) popup.remove();
+    }
+
+    function abrir(tela) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(tela).classList.add('active');
+        if (tela === 'alfabeto') carregarGrid();
+        if (tela === 'jogo') novoJogo();
+    }
+
+    function voltar() {
+        abrir('home');
+    }
+
+    function proximaLetra() {
+        let indexAtual = letrasOrdenadas.indexOf(letraAtual);
+        if (indexAtual < letrasOrdenadas.length - 1) {
+            const proxima = letrasOrdenadas[indexAtual + 1];
+            mostrar(proxima);
+        } else {
+            mostrarParabensFinal();
+        }
+    }
+
+    function carregarGrid() {
+        const grid = document.getElementById('grid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        for (let l of letrasOrdenadas) {
+            const div = document.createElement('div');
+            div.className = 'letter';
+            div.innerText = l;
+            div.setAttribute('aria-label', `Letra ${l}`);
+            
+            div.onclick = (e) => {
+                e.stopPropagation();
+                ativarSom();
+                speakLetter(l);
+                setTimeout(() => {
+                    mostrar(l);
+                }, 300);
+            };
+            grid.appendChild(div);
+        }
+    }
+
+    function mostrar(letra) {
+        letraAtual = letra;
+        letraIndex = letrasOrdenadas.indexOf(letra);
+        const letraData = data[letra];
+        
+        document.getElementById('letra').innerText = letra;
+        document.getElementById('letra-titulo').innerText = letra;
+        document.getElementById('emoji').innerText = letraData.emoji;
+        document.getElementById('progresso').innerText = `Letra ${letraIndex + 1} de ${letrasOrdenadas.length}`;
+        
+        const palavrasLista = document.getElementById('palavras-lista');
+        palavrasLista.innerHTML = '';
+        letraData.palavras.forEach(palavra => {
+            const wordDiv = document.createElement('div');
+            wordDiv.className = 'word-item';
+            wordDiv.innerHTML = `<span>${palavra}</span>`;
+            wordDiv.onclick = () => {
+                ativarSom();
+                speakText(palavra);
+            };
+            palavrasLista.appendChild(wordDiv);
+        });
+        
+        abrir('detalhe');
+        
+        setTimeout(() => {
+            speakLetterAndWords(letra, letraData.palavras);
+        }, 300);
+    }
+
+    function falarDetalhe() {
+        if (letraAtual && data[letraAtual]) {
+            speakLetterAndWords(letraAtual, data[letraAtual].palavras);
+        }
+    }
+
+    function getRandomWordFromLetter(letter) {
+        const palavras = data[letter].palavras;
+        return palavras[Math.floor(Math.random() * palavras.length)];
+    }
+    
+    function novoJogo() {
+        if (!jogoAtivo) return;
+        const letras = Object.keys(data);
+        if (letras.length === 0) return;
+        const letraCorreta = letras[Math.floor(Math.random() * letras.length)];
+        currentCorrectLetter = letraCorreta;
+        currentWord = getRandomWordFromLetter(letraCorreta);
+        document.getElementById('pergunta').innerText = currentWord;
+        
+        let opcoesLetras = [letraCorreta];
+        while (opcoesLetras.length < 4) {
+            const randLetra = letras[Math.floor(Math.random() * letras.length)];
+            if (!opcoesLetras.includes(randLetra)) {
+                opcoesLetras.push(randLetra);
+            }
+        }
+        for (let i = opcoesLetras.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [opcoesLetras[i], opcoesLetras[j]] = [opcoesLetras[j], opcoesLetras[i]];
+        }
+
+        const containerOpcoes = document.getElementById('opcoes');
+        containerOpcoes.innerHTML = '';
+        
+        opcoesLetras.forEach(letraOp => {
+            const btn = document.createElement('button');
+            btn.className = 'btn option-btn';
+            btn.innerText = letraOp;
+            btn.onclick = () => {
+                ativarSom();
+                if (letraOp === currentCorrectLetter) {
+                    playSuccessSound();
+                    btn.classList.add('correct-animation');
+                    btn.style.backgroundColor = "#4caf7f";
+                    setTimeout(() => { 
+                        if (btn) {
+                            btn.classList.remove('correct-animation');
+                            btn.style.backgroundColor = "";
+                        }
+                    }, 400);
+                    setTimeout(() => {
+                        if (document.getElementById('jogo').classList.contains('active')) {
+                            novoJogo();
+                        }
+                    }, 600);
+                } else {
+                    playErrorSound();
+                    btn.style.backgroundColor = "#d32f2f";
+                    btn.style.transform = "translateY(2px)";
+                    btn.style.animation = "shake 0.2s ease-in-out 0s 2";
+                    setTimeout(() => {
+                        if (btn) {
+                            btn.style.backgroundColor = "";
+                            btn.style.transform = "";
+                            btn.style.animation = "";
+                        }
+                    }, 500);
+                }
+            };
+            containerOpcoes.appendChild(btn);
+        });
+    }
+    
+    // SUGESTÃO DO CHROME
+    function isChrome() {
+        const isChromium = window.chrome;
+        const userAgent = navigator.userAgent.toLowerCase();
+        const isEdge = userAgent.includes('edg');
+        const isOpera = userAgent.includes('opr');
+        const isBrave = navigator.brave !== undefined;
+        return isChromium && !isEdge && !isOpera && !isBrave;
+    }
+    
+    function showChromeSuggestion() {
+        if (localStorage.getItem('chrome_suggestion_shown')) return;
+        if (isChrome()) return;
+        
+        const popup = document.createElement('div');
+        popup.className = 'chrome-suggestion';
+        popup.innerHTML = `
+            <div class="chrome-suggestion-content">
+                <div class="chrome-logo">🌐➡️🧡</div>
+                <h3>✨ Melhor experiência no Chrome!</h3>
+                <p>O Google Chrome oferece a melhor qualidade de voz e sons para aprender o alfabeto!</p>
+                <p><strong>🌸 Recomendamos abrir no Chrome 🌸</strong></p>
+                <button class="btn-chrome" onclick="abrirChrome()">📱 Abrir no Chrome</button>
+                <button class="btn-chrome btn-continue" onclick="fecharSugestao()">✅ Continuar mesmo assim</button>
+            </div>
+        `;
+        document.body.appendChild(popup);
+        localStorage.setItem('chrome_suggestion_shown', 'true');
+    }
+    
+    function abrirChrome() {
+        const currentUrl = window.location.href;
+        window.location.href = `googlechrome://${currentUrl.replace(/^https?:\/\//, '')}`;
+        setTimeout(() => {
+            alert("🔧 Se não abriu automaticamente:\n1. Copie o link\n2. Abra o Chrome manualmente\n3. Cole e acesse");
+        }, 500);
+    }
+    
+    function fecharSugestao() {
+        const popup = document.querySelector('.chrome-suggestion');
+        if (popup) popup.remove();
+    }
+    
+    setTimeout(showChromeSuggestion, 2000);
+    
+    function capturarPrimeiraInteracao() {
+        const events = ['click', 'touchstart'];
+        const handler = () => {
+            ativarSom();
+            events.forEach(ev => document.body.removeEventListener(ev, handler));
+        };
+        events.forEach(ev => document.body.addEventListener(ev, handler, { once: true }));
+    }
+    
+    window.onload = () => {
+        carregarGrid();
+        abrir('home');
+        jogoAtivo = true;
+        capturarPrimeiraInteracao();
+        
+        if (synthesisSupported && window.speechSynthesis) {
+            window.speechSynthesis.getVoices();
+        }
+    };
+    
+    window.addEventListener('beforeunload', () => {
+        if (synthesisSupported && window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+        }
+    });
+    
+    // FUNÇÕES GLOBAIS
+    window.ativarSomEabrir = ativarSomEabrir;
+    window.abrir = abrir;
+    window.voltar = voltar;
+    window.mostrar = mostrar;
+    window.falarDetalhe = falarDetalhe;
+    window.falarPalavraAtual = falarPalavraAtual;
+    window.proximaLetra = proximaLetra;
+    window.abrirChrome = abrirChrome;
+    window.fecharSugestao = fecharSugestao;
+    window.fecharParabensFinal = fecharParabensFinal;
+    window.ativarSom = ativarSom;
+    window.abrirApoio = abrirApoio;
+</script>
+</body>
+</html>
